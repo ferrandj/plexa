@@ -13,7 +13,7 @@
 # Or from the repo:  docker compose -f compose.nas.yaml up -d
 services:
   plexa:
-    image: ${PLEXA_IMAGE:-ghcr.io/rupisaini123/plexa:latest}
+    image: ${PLEXA_IMAGE:-ghcr.io/ferrandj/plexa:latest}
     container_name: plexa
     env_file:
       - path: .env
