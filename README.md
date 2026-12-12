@@ -113,6 +113,15 @@ Pin a specific version in `.env` or your shell:
 PLEXA_IMAGE=ghcr.io/rupisaini123/plexa:0.4.0
 ```
 
+### Option C — NAS (Synology, QNAP, Unraid…)
+
+Uses [`compose.nas.yaml`](compose.nas.yaml): pre-built image, data in a bind mount (`DATA_PATH`, default `/volume1/docker/plexa/data`) and a configurable `PUID`/`PGID`.
+
+```bash
+mkdir -p /volume1/docker/plexa/data
+docker compose -f compose.nas.yaml up -d
+```
+
 See [Environment variables](#environment-variables) for all supported options.
 
 ## Plex authentication

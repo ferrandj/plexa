@@ -1,0 +1,49 @@
+# Plexa on a NAS (Synology, QNAP, Unraid, TrueNAS, OMV…)
+#
+# - Pulls the pre-built image from GHCR (no build on the NAS).
+# - Stores data in a bind mount you can see and back up from the NAS file manager.
+# - Runs as a NAS user (PUID/PGID) so the data folder is writable without chmod hacks.
+#
+# Setup (Synology example):
+#   1. mkdir -p /volume1/docker/plexa/data
+#   2. Copy this file as compose.yaml + .env.example as .env into /volume1/docker/plexa
+#   3. Edit .env: APP_SECRET, ADMIN_PASSWORD, PUBLIC_URL, PLEX_URL, PUID/PGID (`id <user>` over SSH)
+#   4. docker compose up -d     (or Container Manager > Project > Create)
+#
+# Or from the repo:  docker compose -f compose.nas.yaml up -d
+services:
+  plexa:
+    image: ${PLEXA_IMAGE:-ghcr.io/rupisaini123/plexa:latest}
+    container_name: plexa
+    env_file:
+      - path: .env
+        required: false
+    user: "${PUID:-1000}:${PGID:-1000}"
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      DATA_DIR: /data
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-changeme}
+      # Plex on the same NAS: use the NAS LAN IP (e.g. http://192.168.1.10:32400),
+      # or leave the default to reach Plex on the Docker host.
+      PLEX_URL: ${PLEX_URL:-http://host.docker.internal:32400}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      ALEXA_SKILL_ID: ${ALEXA_SKILL_ID:-}
+      TZ: ${TZ:-Europe/Paris}
+      NODE_ENV: ${NODE_ENV:-production}
+    volumes:
+      - ${DATA_PATH:-/volume1/docker/plexa/data}:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
