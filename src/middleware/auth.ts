@@ -36,10 +36,14 @@ export function createSessionCookie(): { sessionId: string; expiresAt: Date } {
 
 export function setSessionCookie(res: Response, sessionId: string, expiresAt: Date): void {
   const env = getEnv();
+  // Only mark the cookie Secure when the request actually arrived over HTTPS
+  // (directly or via a trusted proxy such as Cloudflare/Tailscale serve). A Secure cookie is
+  // silently dropped by browsers on plain-HTTP LAN access, which breaks login ("Failed to fetch CSRF token").
+  const isHttps = res.req?.secure === true;
   res.cookie(SESSION_COOKIE, sessionId, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: env.NODE_ENV === 'production',
+    secure: env.NODE_ENV === 'production' && isHttps,
     expires: expiresAt,
     path: '/',
   });
