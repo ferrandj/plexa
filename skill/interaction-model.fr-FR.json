@@ -105,7 +105,11 @@
             "joue playlist {playlist}",
             "lance playlist {playlist}",
             "joue ma playlist {playlist}",
-            "lance ma playlist {playlist}"
+            "lance ma playlist {playlist}",
+            "mets la playlist {playlist}",
+            "mets ma playlist {playlist}",
+            "mets playlist {playlist}",
+            "écoute la playlist {playlist}"
           ]
         },
         {
@@ -120,7 +124,9 @@
             "mélange la playlist {playlist}",
             "mélange playlist {playlist}",
             "mélange ma playlist {playlist}",
-            "joue la playlist {playlist} en aléatoire"
+            "joue la playlist {playlist} en aléatoire",
+            "mets la playlist {playlist} en aléatoire",
+            "mets ma playlist {playlist} en aléatoire"
           ]
         },
         {
@@ -134,7 +140,16 @@
           "samples": [
             "joue l'artiste {artist}",
             "lance l'artiste {artist}",
-            "joue de la musique de {artist}"
+            "joue de la musique de {artist}",
+            "mets l'artiste {artist}",
+            "mets une chanson de {artist}",
+            "mets moi une chanson de {artist}",
+            "mets de la musique de {artist}",
+            "écoute de la musique de {artist}",
+            "joue {artist}",
+            "mets {artist}",
+            "lance {artist}",
+            "écoute {artist}"
           ]
         },
         {
@@ -147,7 +162,10 @@
           ],
           "samples": [
             "mélange l'artiste {artist}",
-            "mélange {artist}"
+            "mélange {artist}",
+            "mets {artist} en aléatoire",
+            "joue {artist} en aléatoire",
+            "mets une chanson de {artist} en aléatoire"
           ]
         },
         {
@@ -161,7 +179,10 @@
           "samples": [
             "joue l'album {album}",
             "joue album {album}",
-            "lance l'album {album}"
+            "lance l'album {album}",
+            "mets l'album {album}",
+            "mets album {album}",
+            "écoute l'album {album}"
           ]
         },
         {
@@ -175,7 +196,8 @@
           "samples": [
             "mélange l'album {album}",
             "mélange album {album}",
-            "joue l'album {album} en aléatoire"
+            "joue l'album {album} en aléatoire",
+            "mets l'album {album} en aléatoire"
           ]
         },
         {
@@ -191,7 +213,12 @@
             "joue le titre {track}",
             "joue chanson {track}",
             "lance la chanson {track}",
-            "lance le titre {track}"
+            "lance le titre {track}",
+            "mets la chanson {track}",
+            "mets le titre {track}",
+            "mets chanson {track}",
+            "écoute la chanson {track}",
+            "écoute le titre {track}"
           ]
         }
       ]

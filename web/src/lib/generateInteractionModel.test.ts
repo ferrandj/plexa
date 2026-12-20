@@ -50,6 +50,27 @@ describe('generateInteractionModel', () => {
     expect(intentNames(german)).toEqual(intentNames(british));
   });
 
+  it('includes natural French phrasings in the fr-FR model', () => {
+    const french = buildInteractionModel('ma musique', 'fr-FR');
+    expect(samplesFor(french, 'PlayArtistIntent')).toEqual(
+      expect.arrayContaining([
+        'mets une chanson de {artist}',
+        'mets {artist}',
+        'joue {artist}',
+        'lance {artist}',
+        'écoute {artist}',
+      ]),
+    );
+    expect(samplesFor(french, 'ShuffleArtistIntent')).toContain(
+      'mets {artist} en aléatoire',
+    );
+    expect(samplesFor(french, 'PlayPlaylistIntent')).toContain(
+      'mets la playlist {playlist}',
+    );
+    expect(samplesFor(french, 'PlayAlbumIntent')).toContain("mets l'album {album}");
+    expect(samplesFor(french, 'PlayTrackIntent')).toContain('mets la chanson {track}');
+  });
+
   it('rejects an unsupported locale instead of returning the English model', () => {
     expect(() => buildInteractionModel('plexa', 'es-ES')).toThrow(/unsupported alexa locale/i);
     expect(() => downloadInteractionModel('plexa', 'es-ES')).toThrow(/unsupported alexa locale/i);
